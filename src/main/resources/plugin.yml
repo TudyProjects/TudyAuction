@@ -5,7 +5,7 @@ api-version: '26.4.1'
 softdepend: [Vault]
 description: SQLite destekli oyuncu ihale pazarı (/ah, /ihale).
 authors:
-  - TudySMP
+  - tudy314
 commands:
   ah:
     description: İhale pazarını açar, eşya satar veya arar.
