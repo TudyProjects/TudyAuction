@@ -1,0 +1,63 @@
+# TudyAuction Mesaj Yapılandırması
+# type: CHAT | ACTIONBAR | TITLE
+
+messages:
+  only-players:
+    type: CHAT
+    text: "<gray>Bu komut sadece oyuncular tarafından kullanılabilir.</gray>"
+
+  no-permission:
+    type: CHAT
+    text: "<gray>Bu komutu kullanmak için yetkin yok.</gray>"
+
+  no-item:
+    type: ACTIONBAR
+    text: "<gray>Satışa koymak için elinde bir eşya tutmalısın.</gray>"
+
+  invalid-price:
+    type: ACTIONBAR
+    text: "<gray>Geçerli bir fiyat gir. (Örn: 500, 10k, 1m)</gray>"
+
+  limit-reached:
+    type: ACTIONBAR
+    text: "<gray>Maksimum ilan limitine ulaştın (<white><max></white>).</gray>"
+
+  listed-broadcast:
+    type: CHAT
+    text: "<white><seller></white> <gray>oyuncusu</gray> <white><amount>x <item></white> <gray>eşyasını <aqua>$<price></aqua> fiyata satışa koydu. (<white>/ihale</white>)</gray>"
+
+  listed-self:
+    type: ACTIONBAR
+    text: "<white><amount>x <item></white> <gray><aqua>$<price></aqua> fiyata satışa konuldu.</gray>"
+
+  cannot-buy-own:
+    type: ACTIONBAR
+    text: "<gray>Kendi ilanını satın alamazsın. İlanlarım bölümünden kaldırabilirsin.</gray>"
+
+  already-sold:
+    type: ACTIONBAR
+    text: "<gray>Bu ilan artık mevcut değil.</gray>"
+
+  insufficient-funds:
+    type: ACTIONBAR
+    text: "<gray>Yetersiz bakiye.</gray>"
+
+  bought-buyer:
+    type: ACTIONBAR
+    text: "<white><amount>x <item></white> <gray><aqua>$<price></aqua> karşılığında satın alındı.</gray>"
+
+  bought-seller:
+    type: CHAT
+    text: "<white><buyer></white> <gray>oyuncusu <white><amount>x <item></white> ilanını <aqua>$<price></aqua> fiyata satın aldı.</gray>"
+
+  listing-cancelled:
+    type: ACTIONBAR
+    text: "<gray>İlan kaldırıldı ve eşya iade edildi.</gray>"
+
+  claimed-item:
+    type: ACTIONBAR
+    text: "<gray>Eşya envanterine alındı.</gray>"
+
+  reloaded:
+    type: CHAT
+    text: "<gray>TudyAuction yapılandırması ve mesajları yenilendi.</gray>"

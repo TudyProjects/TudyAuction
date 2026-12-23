@@ -1,0 +1,16 @@
+# TudyAuction Yapılandırması
+
+storage:
+  type: sqlite
+  file: "data/tudyauction.db"
+
+auction:
+  max-listings-per-player: 10
+  min-price: 1.0
+  broadcast-new-listing: true
+
+# Otomatik Güncelleme (GitHub Releases)
+auto-update: false
+update-checker:
+  enabled: true
+  github-repo: "TudyProjects/TudyAuction"
