@@ -61,3 +61,13 @@ messages:
   reloaded:
     type: CHAT
     text: "<gray>TudyAuction yapılandırması ve mesajları yenilendi.</gray>"
+
+dialog:
+  confirm-buy-title: "<white>ꜱᴀᴛɪɴ ᴀʟᴍᴀʏɪ ᴏɴᴀʏʟᴀ</white>"
+  confirm-sell-title: "<white>ꜱᴀᴛɪşɪ ᴏɴᴀʏʟᴀ</white>"
+  yes-button: "<green>Evet</green>"
+  no-button: "<red>Hayır</red>"
+  search-title: "<aqua>ɪʜᴀʟᴇ ᴇşʏᴀ ᴀʀᴀ</aqua>"
+  search-input: "<white>Eşya Adı</white>"
+  search-button: "<green>Ara</green>"
+  cancel-button: "<red>İptal</red>"

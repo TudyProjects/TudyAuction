@@ -1,4 +1,6 @@
 # TudyAuction Yapılandırması
+# Language: en (English) | tr (Türkçe)
+locale: en
 
 storage:
   type: sqlite

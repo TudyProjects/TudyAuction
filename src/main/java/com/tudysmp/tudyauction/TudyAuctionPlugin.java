@@ -179,9 +179,27 @@ getComponentLogger().info(Component.text("TudyAuction başarıyla yüklendi! (De
     }
 
     private void reloadMessages() {
-        Path path = getDataPath().resolve("messages.yml");
-        if (!Files.isRegularFile(path)) saveResource("messages.yml", false);
+        ensureLocaleFile("en");
+        ensureLocaleFile("tr");
+        String locale = getConfig().getString("locale", "en").trim().toLowerCase(Locale.ROOT);
+        Path path = getDataPath().resolve("locale").resolve("messages_" + locale + ".yml");
+        if (!Files.isRegularFile(path)) {
+            path = getDataPath().resolve("locale").resolve("messages_en.yml");
+        }
         this.messagesConfig = YamlConfiguration.loadConfiguration(path.toFile());
+    }
+
+    private void ensureLocaleFile(String code) {
+        String resource = "locale/messages_" + code + ".yml";
+        Path path = getDataPath().resolve("locale").resolve("messages_" + code + ".yml");
+        if (!Files.isRegularFile(path)) {
+            try {
+                if (getResource(resource) != null) {
+                    saveResource(resource, false);
+                }
+            } catch (IllegalArgumentException ignored) {
+            }
+        }
     }
 
     private void setupEconomy() {
@@ -355,7 +373,7 @@ getComponentLogger().info(Component.text("TudyAuction başarıyla yüklendi! (De
         ItemStack preview = ItemStack.deserializeBytes(listing.itemBytes());
         long listingId = listing.id();
 
-        ActionButton noBtn = ActionButton.builder(Component.text("Hayır", NamedTextColor.RED))
+        ActionButton noBtn = ActionButton.builder(MM.deserialize(messagesConfig.getString("dialog.no-button", "<red>No</red>")))
                 .width(140)
                 .action(DialogAction.customClick((view, aud) -> {
                     if (aud instanceof Player p) {
@@ -367,7 +385,7 @@ getComponentLogger().info(Component.text("TudyAuction başarıyla yüklendi! (De
                 }, ClickCallback.Options.builder().uses(1).build()))
                 .build();
 
-        ActionButton yesBtn = ActionButton.builder(Component.text("Evet", NamedTextColor.GREEN))
+        ActionButton yesBtn = ActionButton.builder(MM.deserialize(messagesConfig.getString("dialog.yes-button", "<green>Yes</green>")))
                 .width(140)
                 .action(DialogAction.customClick((view, aud) -> {
                     if (aud instanceof Player p) {
@@ -380,7 +398,7 @@ getComponentLogger().info(Component.text("TudyAuction başarıyla yüklendi! (De
                 .build();
 
         Dialog dialog = Dialog.create(builder -> builder.empty()
-                .base(DialogBase.builder(Component.text("ꜱᴀᴛɪɴ ᴀʟᴍᴀʏɪ ᴏɴᴀʏʟᴀ", NamedTextColor.WHITE))
+                .base(DialogBase.builder(MM.deserialize(messagesConfig.getString("dialog.confirm-buy-title", "<white>ᴄᴏɴꜰɪʀᴍ ᴘᴜʀᴄʜᴀꜱᴇ</white>")))
                         .canCloseWithEscape(true)
                         .pause(false)
                         .afterAction(DialogBase.DialogAfterAction.NONE)
@@ -401,7 +419,7 @@ getComponentLogger().info(Component.text("TudyAuction başarıyla yüklendi! (De
     }
 
     private void openSellConfirmDialog(Player seller, ItemStack handSnapshot, double price) {
-        ActionButton yesBtn = ActionButton.builder(Component.text("Evet", NamedTextColor.GREEN))
+        ActionButton yesBtn = ActionButton.builder(MM.deserialize(messagesConfig.getString("dialog.yes-button", "<green>Yes</green>")))
                 .width(140)
                 .action(DialogAction.customClick((view, aud) -> {
                     if (aud instanceof Player p) {
@@ -418,7 +436,7 @@ getComponentLogger().info(Component.text("TudyAuction başarıyla yüklendi! (De
                 }, ClickCallback.Options.builder().uses(1).build()))
                 .build();
 
-        ActionButton noBtn = ActionButton.builder(Component.text("Hayır", NamedTextColor.RED))
+        ActionButton noBtn = ActionButton.builder(MM.deserialize(messagesConfig.getString("dialog.no-button", "<red>No</red>")))
                 .width(140)
                 .action(DialogAction.customClick((view, aud) -> {
                     if (aud instanceof Player p) {
@@ -428,7 +446,7 @@ getComponentLogger().info(Component.text("TudyAuction başarıyla yüklendi! (De
                 .build();
 
         Dialog dialog = Dialog.create(builder -> builder.empty()
-                .base(DialogBase.builder(Component.text("ꜱᴀᴛɪşɪ ᴏɴᴀʏʟᴀ", NamedTextColor.WHITE))
+                .base(DialogBase.builder(MM.deserialize(messagesConfig.getString("dialog.confirm-sell-title", "<white>ᴄᴏɴꜰɪʀᴍ ʟɪꜱᴛɪɴɢ</white>")))
                         .canCloseWithEscape(true)
                         .pause(false)
                         .afterAction(DialogBase.DialogAfterAction.NONE)
@@ -604,22 +622,22 @@ getComponentLogger().info(Component.text("TudyAuction başarıyla yüklendi! (De
 
     private void openSearchDialog(Player player, SortMode sortMode) {
         Dialog dialog = Dialog.create(builder -> builder.empty()
-                .base(DialogBase.builder(Component.text("ɪʜᴀʟᴇ ᴇşʏᴀ ᴀʀᴀ", NamedTextColor.AQUA))
+                .base(DialogBase.builder(MM.deserialize(messagesConfig.getString("dialog.search-title", "<aqua>ꜱᴇᴀʀᴄʜ ᴀᴜᴄᴛɪᴏɴ</aqua>")))
                         .canCloseWithEscape(true)
                         .pause(false)
                         .afterAction(DialogBase.DialogAfterAction.CLOSE)
-                        .inputs(List.of(DialogInput.text("query", Component.text("Eşya Adı", NamedTextColor.WHITE))
+                        .inputs(List.of(DialogInput.text("query", MM.deserialize(messagesConfig.getString("dialog.search-input", "<white>Item Name</white>")))
                                 .width(200).maxLength(32).build()))
                         .build())
                 .type(DialogType.confirmation(
-                        ActionButton.builder(Component.text("Ara", NamedTextColor.GREEN)).width(120)
+                        ActionButton.builder(MM.deserialize(messagesConfig.getString("dialog.search-button", "<green>Search</green>"))).width(120)
                                 .action(DialogAction.customClick((view, aud) -> {
                                     if (aud instanceof Player p) {
                                         String q = view.getText("query");
                                         p.getScheduler().run(this, t -> openAuctionGui(p, ViewMode.ALL, 0, sortMode, q), null);
                                     }
                                 }, ClickCallback.Options.builder().uses(1).build())).build(),
-                        ActionButton.builder(Component.text("İptal", NamedTextColor.RED)).width(120)
+                        ActionButton.builder(MM.deserialize(messagesConfig.getString("dialog.cancel-button", "<red>Cancel</red>"))).width(120)
                                 .action(DialogAction.customClick((view, aud) -> {
                                     if (aud instanceof Player p) {
                                         p.getScheduler().run(this, t -> openAuctionGui(p, ViewMode.ALL, 0, sortMode, null), null);

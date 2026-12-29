@@ -1,0 +1,73 @@
+# TudyAuction Messages (English)
+# type: CHAT | ACTIONBAR | TITLE
+
+messages:
+  only-players:
+    type: CHAT
+    text: "<gray>This command can only be used by players.</gray>"
+
+  no-permission:
+    type: CHAT
+    text: "<gray>You do not have permission to use this command.</gray>"
+
+  no-item:
+    type: ACTIONBAR
+    text: "<gray>Hold an item in your hand to list it for sale.</gray>"
+
+  invalid-price:
+    type: ACTIONBAR
+    text: "<gray>Enter a valid price. (Example: 100, 10k, 1m)</gray>"
+
+  limit-reached:
+    type: ACTIONBAR
+    text: "<gray>You reached your maximum active listings limit (<white><max></white>).</gray>"
+
+  listed-broadcast:
+    type: CHAT
+    text: "<white><seller></white> <gray>listed <white><amount>x <item></white> for <aqua>$<price></aqua>. (<white>/ah <seller></white>)</gray>"
+
+  listed-self:
+    type: ACTIONBAR
+    text: "<white><amount>x <item></white> <gray>listed for <aqua>$<price></aqua>.</gray>"
+
+  cannot-buy-own:
+    type: ACTIONBAR
+    text: "<gray>You cannot buy your own listing.</gray>"
+
+  already-sold:
+    type: ACTIONBAR
+    text: "<gray>This listing is no longer available.</gray>"
+
+  insufficient-funds:
+    type: ACTIONBAR
+    text: "<gray>Insufficient funds.</gray>"
+
+  bought-buyer:
+    type: ACTIONBAR
+    text: "<white><amount>x <item></white> <gray>purchased for <aqua>$<price></aqua>.</gray>"
+
+  bought-seller:
+    type: CHAT
+    text: "<white><buyer></white> <gray>bought your <white><amount>x <item></white> for <aqua>$<price></aqua>.</gray>"
+
+  listing-cancelled:
+    type: ACTIONBAR
+    text: "<gray>Listing removed and item returned to your inventory.</gray>"
+
+  claimed-item:
+    type: ACTIONBAR
+    text: "<gray>Item added to your inventory.</gray>"
+
+  reloaded:
+    type: CHAT
+    text: "<gray>TudyAuction configuration and messages reloaded.</gray>"
+
+dialog:
+  confirm-buy-title: "<white>ᴄᴏɴꜰɪʀᴍ ᴘᴜʀᴄʜᴀꜱᴇ</white>"
+  confirm-sell-title: "<white>ᴄᴏɴꜰɪʀᴍ ʟɪꜱᴛɪɴɢ</white>"
+  yes-button: "<green>Yes</green>"
+  no-button: "<red>No</red>"
+  search-title: "<aqua>ꜱᴇᴀʀᴄʜ ᴀᴜᴄᴛɪᴏɴ</aqua>"
+  search-input: "<white>Item Name</white>"
+  search-button: "<green>Search</green>"
+  cancel-button: "<red>Cancel</red>"
